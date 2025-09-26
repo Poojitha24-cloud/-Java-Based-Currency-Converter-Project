@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+class CurrencyConverter {
+    private CurrencyRates rates;
+    private Scanner sc;
+
+    public CurrencyConverter(CurrencyRates rates, Scanner sc) {
+        this.rates = rates;
+        this.sc = sc;
+    }
+
+    public void startConverter() {
+        System.out.println("---- Mini Currency Converter ----");
+        rates.showCurrencies();
+
+        System.out.println("Enter Amount: ");
+        double amount = sc.nextDouble();
+
+        System.out.println("From Currency: ");
+        String from = sc.next();
+
+        System.out.println("To Currency: ");
+        String to = sc.next();
+
+        if (rates.hasCurrency(from) && rates.hasCurrency(to)) {
+            double usdAmount = amount / rates.getRate(from);
+            double converted = usdAmount * rates.getRate(to);
+            System.out.printf("%.2f %s = %.2f %s\n", amount, from.toUpperCase(), converted, to.toUpperCase());
+        } else {
+            System.out.println("Invalid Currency Code!");
+        }
+
+        System.out.println("Do you want to add a new currency? (yes/no): ");
+        String choice = sc.next();
+
+        if (choice.equalsIgnoreCase("yes")) {
+            System.out.println("Enter currency code: ");
+            String code = sc.next();
+            System.out.println("Enter rate against USD: ");
+            double rate = sc.nextDouble();
+            rates.addCurrency(code, rate);
+            System.out.println("New currency added successfully!");
+            rates.showCurrencies();
+        }
+
+        System.out.println("Thank you for using Currency Converter!");
+    }
+}

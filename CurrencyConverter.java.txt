@@ -1,0 +1,29 @@
+import java.util.*;
+class CurrencyRates {
+    private HashMap<String, Double> rates;
+
+    public CurrencyRates() {
+        rates = new HashMap<>();
+        rates.put("USD", 1.0);
+        rates.put("INR", 83.10);
+        rates.put("EUR", 0.91);
+        rates.put("GBP", 0.78);
+        rates.put("JPY", 146.60);
+    }
+
+    public void addCurrency(String code, double rate) {
+        rates.put(code.toUpperCase(), rate);
+    }
+
+    public double getRate(String code) {
+        return rates.getOrDefault(code.toUpperCase(), -1.0);
+    }
+
+    public boolean hasCurrency(String code) {
+        return rates.containsKey(code.toUpperCase());
+    }
+
+     public void showCurrencies() {
+        System.out.println("Available currencies: " + rates.keySet());
+    }
+}
